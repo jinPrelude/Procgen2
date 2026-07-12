@@ -1,0 +1,12 @@
+# Build output
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/

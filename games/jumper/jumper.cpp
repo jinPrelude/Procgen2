@@ -218,14 +218,14 @@ int32_t cenv_make(const char* render_mode, cenv_option* options, int32_t options
     amask = 0xff000000;
 #endif
 
-    SDL_LogSetPriority(SDL_LOG_CATEGORY_APPLICATION, SDL_LOG_PRIORITY_INFO);
+    SDL_SetLogPriority(SDL_LOG_CATEGORY_APPLICATION, SDL_LOG_PRIORITY_INFO);
 
     SDL_Init(SDL_INIT_VIDEO);
 
-    IMG_Init(IMG_INIT_PNG);
+    /* IMG_Init not needed in SDL3_image 3.x */
 
-    window_target = SDL_CreateSurface(window_width, window_height, SDL_GetPixelFormatEnumForMasks(32, rmask, gmask, bmask, amask));
-    obs_target = SDL_CreateSurface(obs_width, obs_height, SDL_GetPixelFormatEnumForMasks(32, rmask, gmask, bmask, amask));
+    window_target = SDL_CreateSurface(window_width, window_height, SDL_GetPixelFormatForMasks(32, rmask, gmask, bmask, amask));
+    obs_target = SDL_CreateSurface(obs_width, obs_height, SDL_GetPixelFormatForMasks(32, rmask, gmask, bmask, amask));
 
     window_renderer = SDL_CreateSoftwareRenderer(window_target);
     obs_renderer = SDL_CreateSoftwareRenderer(obs_target);
@@ -507,6 +507,9 @@ void render_game(bool is_obs) {
 
         SDL_RenderTextureRotated(gr.get_renderer(), is_obs ? compass_bar.obs_texture : compass_bar.window_texture, NULL, &dst_rect, 0.0f, NULL, SDL_FLIP_NONE);
     }
+
+    // Flush queued draw commands to the target surface (required by SDL3 software renderer)
+    SDL_RenderPresent(gr.get_renderer());
 }
 
 void reset() {
