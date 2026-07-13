@@ -10,3 +10,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/
+
+# Reference clone of the original OpenAI Procgen (used only for porting reference)
+other_resources/procgen/
