@@ -18,7 +18,7 @@ Controls (shown on screen too):
     Space              fire / special action  (shooter games)
     R                  reset the level
     O                  toggle the 64x64 agent observation view
-    1..7               switch game
+    1..9               switch game
     Q / Esc            quit
 
 All Procgen2 games use the standard 15-action Procgen layout. Movement maps to
@@ -53,8 +53,10 @@ GAMES = {
     "chaser": "Chaser",
     "caveflyer": "CaveFlyer",
     "bossfight": "BossFight",
+    "bigfish": "BigFish",
+    "heist": "Heist",
 }
-GAME_ORDER = list(GAMES.keys())  # index 0..6 -> keys 1..7
+GAME_ORDER = list(GAMES.keys())  # index 0..8 -> keys 1..9
 
 
 def _lib_ext() -> str:
@@ -123,7 +125,7 @@ Procgen2 플레이  —  게임: {args.game}
   발사/특수 : Space            (슈팅 게임)
   리셋      : R
   관찰뷰    : O   (에이전트가 보는 64x64 화면 토글)
-  게임 전환 : 1~7  {list(enumerate(GAME_ORDER, 1))}
+  게임 전환 : 1~9  {list(enumerate(GAME_ORDER, 1))}
   종료      : Q / Esc
 --------------------------------------------------
 """
@@ -152,7 +154,7 @@ Procgen2 플레이  —  게임: {args.game}
         return [
             f"{game}   fps:{clock.get_fps():4.1f}",
             f"episode:{episodes}  step:{ep_steps}  reward:{ep_reward:.1f}",
-            "arrows/WASD move  Space fire  R reset  O obs  1-7 game  Q quit",
+            "arrows/WASD move  Space fire  R reset  O obs  1-9 game  Q quit",
         ]
 
     running = True
@@ -169,7 +171,7 @@ Procgen2 플레이  —  게임: {args.game}
                 elif event.key == pygame.K_r:
                     obs, info = env.reset()
                     ep_reward, ep_steps = 0.0, 0
-                elif pygame.K_1 <= event.key <= pygame.K_7:
+                elif pygame.K_1 <= event.key <= pygame.K_9:
                     idx = event.key - pygame.K_1
                     new_game = GAME_ORDER[idx]
                     if new_game != game:
