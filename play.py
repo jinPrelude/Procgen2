@@ -58,6 +58,7 @@ GAMES = {
     "miner": "Miner",
     "dodgeball": "Dodgeball",
     "plunder": "Plunder",
+    "fruitbot": "FruitBot",
 }
 # index 0..9 map to number keys 1..9,0; any game past the 10th is CLI-only
 # (--game <name>) since there are no more number keys to bind.
