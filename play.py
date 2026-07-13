@@ -56,8 +56,11 @@ GAMES = {
     "bigfish": "BigFish",
     "heist": "Heist",
     "miner": "Miner",
+    "dodgeball": "Dodgeball",
 }
-GAME_ORDER = list(GAMES.keys())  # index 0..9 -> keys 1..9, 0
+# index 0..9 map to number keys 1..9,0; any game past the 10th is CLI-only
+# (--game <name>) since there are no more number keys to bind.
+GAME_ORDER = list(GAMES.keys())
 
 
 def _lib_ext() -> str:
